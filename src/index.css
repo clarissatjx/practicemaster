@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; }
+  img { display: block; max-width: 100%; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .4; transform: scale(.85); }
+}
+.animate-pulse-dot { animation: pulse-dot 1.2s ease-in-out infinite; }
+
+@keyframes spinner-tick {
+  to { opacity: .18; }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-modal-in { animation: modal-in .18s ease-out; }
+
+/* Seat map SVG hover/select */
+.seatmap-section {
+  cursor: pointer;
+  transition: fill-opacity 0.12s, stroke 0.12s, stroke-width 0.12s;
+  fill: #ffffff;
+  fill-opacity: 0;
+  stroke: transparent;
+  stroke-width: 2;
+}
+.seatmap-section:hover { fill-opacity: 0.42 !important; }
+.seatmap-section.selected {
+  fill-opacity: 0.65 !important;
+  stroke: #0b1220;
+  stroke-width: 4;
+}
+.seatmap-section:focus {
+  outline: none;
+  fill-opacity: 0.35;
+  stroke: #0b1220;
+  stroke-width: 3;
+}
