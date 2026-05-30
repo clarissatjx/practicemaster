@@ -5,19 +5,20 @@ export interface SeatMapOptions { onPick?: (s: SectionInfo) => void }
 
 const IMG = { src: seatmapPng as string, w: 2018, h: 1966 }
 const cx = 987
+const cy_base = 835
 
 const RINGS = {
   inner: {
-    inner: { cy: 804, rx: 400, ry: 288 },
-    outer: { cy: 776, rx: 510, ry: 326 },
+    inner: { cy: cy_base, rx: 328, ry: 325 },
+    outer: { cy: cy_base, rx: 473, ry: 390 },
   },
   mid: {
-    inner: { cy: 789, rx: 575, ry: 375 },
-    outer: { cy: 787, rx: 685, ry: 444 },
+    inner: { cy: cy_base, rx: 692, ry: 426 },
+    outer: { cy: cy_base, rx: 803, ry: 494 },
   },
   outer: {
-    inner: { cy: 783, rx: 730, ry: 480 },
-    outer: { cy: 764, rx: 840, ry: 569 },
+    inner: { cy: cy_base, rx: 850, ry: 540 },
+    outer: { cy: cy_base, rx: 940, ry: 646 },
   },
 }
 
@@ -129,8 +130,8 @@ const BOWL: [string, string, keyof typeof RINGS, number, number][] = [
   ['643','CAT 5','outer',-128,-138],['644','CAT 6','outer',-138,-145],['645','CAT 6','outer',-145,-152],
 ]
 
-const SNE: Pt=[1148,748],SNW: Pt=[826,748],SSE: Pt=[1148,935],SSW: Pt=[826,935]
-const FNE: Pt=[1290,605],FNW: Pt=[685,605],FSE: Pt=[1290,1080],FSW: Pt=[685,1080]
+const SNE: Pt=[1126,748],SNW: Pt=[848,748],SSE: Pt=[1126,936],SSW: Pt=[848,936]
+const FNE: Pt=[1313,613],FNW: Pt=[661,613],FSE: Pt=[1313,1067],FSW: Pt=[661,1067]
 
 interface FloorSection { id: string; cat: string; quad: Pt[] }
 const FLOOR: FloorSection[] = []
