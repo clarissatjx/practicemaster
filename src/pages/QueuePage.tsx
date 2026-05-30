@@ -40,6 +40,14 @@ const ICON_SVG: Record<string, JSX.Element> = {
 
 const START = 124
 
+type Difficulty = 'easy' | 'medium' | 'hard'
+
+const DIFFICULTY_OPTS: { value: Difficulty; label: string }[] = [
+  { value: 'easy',   label: 'Easy'   },
+  { value: 'medium', label: 'Medium' },
+  { value: 'hard',   label: 'Hard'   },
+]
+
 export default function QueuePage() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
@@ -48,6 +56,7 @@ export default function QueuePage() {
   const [pos, setPos] = useState(START)
   const [done, setDone] = useState(false)
   const [tipSet, setTipSet] = useState(0)
+  const [difficulty, setDifficulty] = useState<Difficulty | null>(null)
 
   useEffect(() => {
     const tick = setInterval(() => {
@@ -55,10 +64,6 @@ export default function QueuePage() {
         if (p <= 1) {
           clearInterval(tick)
           setDone(true)
-          setTimeout(() => {
-            const sp = new URLSearchParams({ id: 'bts-arirang', date })
-            navigate(`/seats?${sp}`)
-          }, 1800)
           return 0
         }
         const jump = p > 40 ? 6 + Math.floor(Math.random() * 5) : p > 10 ? 2 + Math.floor(Math.random() * 2) : 1
@@ -66,7 +71,7 @@ export default function QueuePage() {
       })
     }, 700)
     return () => clearInterval(tick)
-  }, [date, navigate])
+  }, [])
 
   const pct = Math.min(100, Math.max(0, 100 - (pos / START) * 100))
 
@@ -98,7 +103,7 @@ export default function QueuePage() {
               {done ? '0' : pos.toLocaleString()}
             </div>
             <div className="text-[13px] font-extrabold tracking-[.12em] uppercase text-[#1f2533] mb-7">
-              {done ? "You're up — moving you to the seat map…" : pos === 1 ? 'Person ahead of you' : 'People ahead of you'}
+              {done ? "You're up! Choose your difficulty." : pos === 1 ? 'Person ahead of you' : 'People ahead of you'}
             </div>
 
             {/* Progress bar */}
@@ -114,6 +119,37 @@ export default function QueuePage() {
                 <span className="-translate-y-px">p</span>
               </div>
             </div>
+
+            {done && (
+              <div className="mb-7">
+                <p className="text-[13px] font-bold text-ink-2 mb-3 tracking-wide">Select difficulty</p>
+                <div className="flex gap-3 justify-center mb-6">
+                  {DIFFICULTY_OPTS.map(({ value, label }) => (
+                    <button
+                      key={value}
+                      onClick={() => setDifficulty(value)}
+                      className={`flex-1 py-3 px-4 rounded-lg border-2 font-bold text-[14px] transition-all ${
+                        difficulty === value
+                          ? 'border-brand-bright bg-brand-bright text-white shadow-[0_4px_14px_rgba(47,123,255,.35)]'
+                          : 'border-[#d4d8e2] text-ink hover:border-brand-bright hover:text-brand-bright'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  disabled={!difficulty}
+                  onClick={() => {
+                    const sp = new URLSearchParams({ id: 'bts-arirang', date })
+                    navigate(`/seats?${sp}`, { state: { difficulty } })
+                  }}
+                  className="w-full py-3.5 rounded-lg bg-brand text-white font-extrabold text-[15px] tracking-wide transition-all hover:bg-brand-dark disabled:opacity-35 disabled:cursor-not-allowed"
+                >
+                  Buy tickets
+                </button>
+              </div>
+            )}
 
             <div className="pt-4 border-t border-[#eef0f4] font-mono text-[11px] text-ink-3 tracking-[.08em] uppercase">
               Queue ID: <span>{qid.current}</span>

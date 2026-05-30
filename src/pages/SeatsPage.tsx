@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import UtilityBar from '../components/layout/UtilityBar'
 import Header from '../components/layout/Header'
 import CheckoutStepper from '../components/shared/CheckoutStepper'
@@ -8,9 +8,8 @@ import { render as renderMap, setSelected, PRICES } from '../lib/seatmap'
 import type { SectionInfo } from '../lib/seatmap'
 import btsPng from '@assets/bts.png'
 
-const SECTION_TIMEOUT = 15   // seconds to click a section after map appears
-const TICKET_TIMEOUT  = 15   // seconds to pick qty + proceed after loading completes
-const LOADING_DELAY   = 1500 // ms availability check animation before showing ticket panel
+const DIFFICULTY_TIMEOUTS: Record<string, number> = { easy: 15, medium: 10, hard: 5 }
+const LOADING_DELAY = 1500 // ms availability check animation before showing ticket panel
 
 const MSG_SECTION = 'This section is sold out.'
 const MSG_TICKETS = "Oh-no! These tickets went fast and we don't have enough for your whole order right now. [#E0004]"
@@ -18,7 +17,10 @@ const MSG_TICKETS = "Oh-no! These tickets went fast and we don't have enough for
 export default function SeatsPage() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
+  const { state } = useLocation()
   const date = params.get('date') || '17 Dec 2026'
+  const difficulty = (state as { difficulty?: string } | null)?.difficulty ?? 'hard'
+  const stepTimeout = DIFFICULTY_TIMEOUTS[difficulty] ?? 15
   const containerRef = useRef<HTMLDivElement>(null)
   const svgRef = useRef<SVGSVGElement | null>(null)
 
@@ -41,7 +43,7 @@ export default function SeatsPage() {
     mapShownAtRef.current = Date.now()
     svgRef.current = renderMap(containerRef.current, {
       onPick(s) {
-        const tooSlow = Date.now() - mapShownAtRef.current > SECTION_TIMEOUT * 1000
+        const tooSlow = Date.now() - mapShownAtRef.current > stepTimeout * 1000
         if (loadingTimerRef.current) clearTimeout(loadingTimerRef.current)
         // Always start the visual flow so the loader plays before any popup
         setSelectedSection(s)
@@ -70,7 +72,7 @@ export default function SeatsPage() {
   function handleBestAvailable() {
     if (!selected) return
     // Scenario 2: check elapsed time, show brief processing before popup
-    if (Date.now() - ticketShownAtRef.current > TICKET_TIMEOUT * 1000) {
+    if (Date.now() - ticketShownAtRef.current > stepTimeout * 1000) {
       setProcessingBest(true)
       setTimeout(() => { setProcessingBest(false); setTimedOut('tickets') }, LOADING_DELAY)
       return
@@ -80,6 +82,7 @@ export default function SeatsPage() {
       tier: selected.cat,
       section: selected.id,
       qty: String(qty),
+      difficulty,
     })
     navigate(`/captcha?${sp}`)
   }

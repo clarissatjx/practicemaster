@@ -5,7 +5,7 @@ import Header from '../components/layout/Header'
 import CheckoutStepper from '../components/shared/CheckoutStepper'
 import TimeoutModal from '../components/shared/TimeoutModal'
 
-const CAPTCHA_TIMEOUT = 15
+const DIFFICULTY_TIMEOUTS: Record<string, number> = { easy: 15, medium: 10, hard: 5 }
 
 const ALPHA = 'abcdefghijkmnpqrstuvwxyz'
 
@@ -14,6 +14,7 @@ function rand(min: number, max: number) { return Math.random() * (max - min) + m
 export default function CaptchaPage() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
+  const captchaTimeout = DIFFICULTY_TIMEOUTS[params.get('difficulty') ?? 'hard'] ?? 15
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const answerRef = useRef('')
   const pageLoadedAtRef = useRef(Date.now())  // scenario 3 clock
@@ -83,7 +84,7 @@ export default function CaptchaPage() {
     }
     if (!agreed) { setErr('Please acknowledge the Purchase Policy and terms to continue.'); return }
     // Scenario 3: show processing loader, then popup if too slow
-    if (Date.now() - pageLoadedAtRef.current > CAPTCHA_TIMEOUT * 1000) {
+    if (Date.now() - pageLoadedAtRef.current > captchaTimeout * 1000) {
       setProcessingSubmit(true)
       setTimeout(() => { setProcessingSubmit(false); setTimedOut(true) }, 1500)
       return
