@@ -29,8 +29,7 @@ export default function SeatsPage() {
   const [selected, setSelectedSection] = useState<SectionInfo | null>(null)
   const [ticketPanelReady, setTicketPanelReady] = useState(false)
   const [qty, setQty] = useState(0)
-  const [armyCode, setArmyCode] = useState<string | null>(null)
-  const [armyInput, setArmyInput] = useState('')
+  const [armyCode] = useState<string | null>('bypass')
   const [timedOut, setTimedOut] = useState<'section' | 'tickets' | null>(null)
   const [processingBest, setProcessingBest] = useState(false)
   const loadingTimerRef   = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -132,57 +131,8 @@ export default function SeatsPage() {
         </div>
       </div>
 
-      {/* ARMY membership gate */}
-      <div className="max-w-content mx-auto mt-6 px-6">
-        <div className="bg-brand-light rounded-lg px-8 py-6">
-          {armyCode ? (
-            <div className="text-[15px] text-ink leading-relaxed text-center">
-              <span>You can only use one ARMY membership code at a time,</span>
-              <div className="flex items-center justify-center gap-3 mt-1">
-                <span className="font-mono font-bold tracking-widest">{armyCode}</span>
-                <button
-                  onClick={() => { setArmyCode(null); setArmyInput('') }}
-                  className="text-rose hover:text-[#c01840] transition-colors"
-                  aria-label="Remove code"
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <polyline points="3 6 5 6 21 6"/>
-                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-                    <path d="M10 11v6M14 11v6"/>
-                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
-                  </svg>
-                </button>
-              </div>
-            </div>
-          ) : (
-            <>
-              <h3 className="text-brand font-bold text-center text-[17px] m-0 mb-1">ARMY membership</h3>
-              <p className="text-center text-ink text-[14px] m-0 mb-5">Please enter your ARMY membership code in the box below.</p>
-              <div className="flex items-center justify-center gap-3 flex-wrap">
-                <label className="text-[14px] text-ink-2 shrink-0">
-                  Please enter your membership code (if applicable)
-                </label>
-                <input
-                  type="text"
-                  value={armyInput}
-                  onChange={(e) => setArmyInput(e.target.value)}
-                  onKeyDown={(e) => { if (e.key === 'Enter' && armyInput.trim()) setArmyCode(armyInput.trim()) }}
-                  className="h-10 border border-border rounded px-3 font-mono text-sm text-ink bg-white focus:outline-none focus:border-brand focus:shadow-[0_0_0_3px_rgba(30,95,217,.15)] w-44"
-                />
-                <button
-                  onClick={() => { if (armyInput.trim()) setArmyCode(armyInput.trim()) }}
-                  className="h-10 px-5 bg-brand text-white rounded font-bold text-sm hover:bg-brand-dark transition-colors"
-                >
-                  Submit
-                </button>
-              </div>
-            </>
-          )}
-        </div>
-      </div>
-
-      {/* Seat map — only visible after ARMY code is entered */}
-      {armyCode && (<>
+      {/* Seat map */}
+      {(<>
 
       <div className="max-w-content mx-auto mt-6 px-6">
         <div className="flex items-center gap-3.5 px-5 py-4 bg-[#f3f4f7] border-l-4 border-brand text-[18px] font-semibold">

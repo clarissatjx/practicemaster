@@ -16,26 +16,14 @@ function fmt(n: number) { return '$' + n.toLocaleString(undefined, { minimumFrac
 
 const DELIVERY_OPTS = [
   { value: '', label: 'Please Select', fee: 0 },
-  { value: 'mobile', label: 'Mobile Ticket', fee: 0 },
   { value: 'delay', label: 'Ticket Delivery Delay', fee: 0 },
-  { value: 'courier', label: 'Courier', fee: 15 },
 ]
 
 const DELIVERY_DESC: Record<string, { title: string; body: string; fee: number }> = {
-  mobile: {
-    title: 'Mobile Ticket',
-    body: 'Find your ticket(s) in your practicemaster Account. Your tickets will not be emailed to you. You will receive a confirmation email containing your order details after completing the transaction.',
-    fee: 0,
-  },
   delay: {
     title: 'Ticket Delivery Delay',
     body: "Tickets will only be issued to your practicemaster Account in the lead up to the event, typically around two (2) weeks before the event. Your tickets will not be emailed to you.",
     fee: 0,
-  },
-  courier: {
-    title: 'Courier',
-    body: 'Courier deliveries will occur during business hours and to Singapore addresses only. Please ensure a daytime address and a valid local contact number are provided.',
-    fee: 15,
   },
 }
 
