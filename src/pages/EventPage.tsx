@@ -119,9 +119,9 @@ export default function EventPage() {
       </div>
 
       {/* Title */}
-      <div className="max-w-content mx-auto mt-6 px-6">
-        <p className="text-[22px] text-ink font-medium m-0 mb-2">17 Dec 2026 (Thu.) ~ 22 Dec 2026 (Tue.) / National Stadium</p>
-        <h1 className="m-0 text-[44px] tracking-tight font-extrabold uppercase leading-[1.05]">BTS World Tour 'ARIRANG' in Singapore</h1>
+      <div className="max-w-content mx-auto mt-4 sm:mt-6 px-4 sm:px-6">
+        <p className="text-base sm:text-[22px] text-ink font-medium m-0 mb-2">17 Dec 2026 (Thu.) ~ 22 Dec 2026 (Tue.) / National Stadium</p>
+        <h1 className="m-0 text-3xl sm:text-[44px] tracking-tight font-extrabold uppercase leading-[1.05]">BTS World Tour 'ARIRANG' in Singapore</h1>
       </div>
 
       {/* Tabs */}
@@ -169,12 +169,13 @@ export default function EventPage() {
               </button>
             </div>
 
-            <div className="grid grid-cols-[1fr_2fr] gap-3.5 px-5 py-4 border-b border-border">
+            <div className="grid grid-cols-1 sm:grid-cols-[1fr_2fr] gap-3.5 px-5 py-4 border-b border-border">
               <input type="text" placeholder="Select an event date" className="h-11 border border-border rounded-md font-[inherit] text-ink px-3.5 focus:outline-none focus:border-brand focus:shadow-[0_0_0_3px_rgba(30,95,217,.15)]" />
               <input type="text" placeholder="Enter search keyword(s)..." className="h-11 border border-border rounded-md font-[inherit] text-ink px-3.5 focus:outline-none focus:border-brand focus:shadow-[0_0_0_3px_rgba(30,95,217,.15)]" />
             </div>
 
-            <table className="w-full border-collapse text-[15px]">
+            <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-[15px] min-w-[540px]">
               <thead>
                 <tr>
                   {['Event Date & Time','Event Name','Venue','Status'].map((h) => (
@@ -209,6 +210,7 @@ export default function EventPage() {
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
 
           <div className="bg-white border border-border rounded-[10px] p-7 mt-4 leading-[1.7] text-ink-2 text-[15px]">

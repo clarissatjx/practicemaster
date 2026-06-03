@@ -104,8 +104,8 @@ export default function CaptchaPage() {
       <Header />
       <CheckoutStepper current={0} />
 
-      <main className="max-w-[1180px] mx-auto px-6 py-9 pb-18">
-        <form onSubmit={handleSubmit} noValidate className="bg-[#fcfcfd] border border-border rounded-card px-12 py-11 shadow-sm">
+      <main className="max-w-[1180px] mx-auto px-4 sm:px-6 py-6 sm:py-9 pb-14 sm:pb-18">
+        <form onSubmit={handleSubmit} noValidate className="bg-[#fcfcfd] border border-border rounded-card px-4 py-7 sm:px-12 sm:py-11 shadow-sm">
 
           {/* Captcha image */}
           <div className="flex flex-col items-center gap-2.5 mb-9">
@@ -131,8 +131,8 @@ export default function CaptchaPage() {
 
           {err && <div className="text-center text-rose font-semibold text-sm mb-1.5 min-h-5">{err}</div>}
 
-          <div className="flex items-center justify-center gap-4 flex-wrap mb-6">
-            <label htmlFor="code" className="text-[18px] font-medium text-ink">Please enter the verification code</label>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 flex-wrap mb-6">
+            <label htmlFor="code" className="text-base sm:text-[18px] font-medium text-ink text-center sm:text-left">Please enter the verification code</label>
             <input
               id="code"
               type="text"
@@ -142,7 +142,7 @@ export default function CaptchaPage() {
               autoComplete="off"
               maxLength={4}
               placeholder="Verification Code"
-              className={`h-12 w-[220px] border rounded-md bg-white text-base px-4 text-ink tracking-[.14em] lowercase focus:outline-none focus:border-brand focus:shadow-[0_0_0_4px_rgba(30,95,217,.14)] ${err && !code ? 'border-rose shadow-[0_0_0_4px_rgba(225,29,72,.12)]' : 'border-border'}`}
+              className={`h-12 w-full sm:w-[220px] border rounded-md bg-white text-base px-4 text-ink tracking-[.14em] lowercase focus:outline-none focus:border-brand focus:shadow-[0_0_0_4px_rgba(30,95,217,.14)] ${err && !code ? 'border-rose shadow-[0_0_0_4px_rgba(225,29,72,.12)]' : 'border-border'}`}
             />
           </div>
 

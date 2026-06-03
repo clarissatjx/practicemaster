@@ -28,11 +28,11 @@ export default function FinishPage() {
           </svg>
         </div>
 
-        <h1 className="text-[48px] font-extrabold tracking-tight leading-tight m-0 mb-4">
+        <h1 className="text-4xl sm:text-[48px] font-extrabold tracking-tight leading-tight m-0 mb-4">
           Congrats! 🎉
         </h1>
 
-        <p className="text-[22px] text-ink-2 leading-relaxed m-0 mb-2 max-w-[640px]">
+        <p className="text-lg sm:text-[22px] text-ink-2 leading-relaxed m-0 mb-2 max-w-[640px]">
           You secured{' '}
           <span className="text-ink font-bold">{ticketLabel}</span>
           {' '}at{' '}

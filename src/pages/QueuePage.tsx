@@ -77,23 +77,25 @@ export default function QueuePage() {
 
   return (
     <div className="bg-black text-white min-h-screen antialiased">
-      <div className="relative pt-7 px-10 grid grid-cols-2 gap-6 min-h-[220px]">
-        <Logo dark className="absolute top-7 left-10 z-10" />
-        <div className="pt-[70px] pl-2">
-          <h2 className="m-0 mb-1.5 text-[22px] font-bold tracking-[-0.01em]">BTS World Tour 'ARIRANG' in Singapore</h2>
+      <div className="relative pt-5 sm:pt-7 px-4 sm:px-10 sm:grid sm:grid-cols-2 sm:gap-6 sm:min-h-[220px]">
+        <Logo dark className="mb-3 sm:absolute sm:top-7 sm:left-10 sm:mb-0 sm:z-10" />
+        <div className="sm:pt-[70px] sm:pl-2">
+          <h2 className="m-0 mb-1.5 text-lg sm:text-[22px] font-bold tracking-[-0.01em]">BTS World Tour 'ARIRANG' in Singapore</h2>
           <p className="m-0 text-[#d7dae0] text-[15px]">{date} · 7:00 pm</p>
           <p className="mt-0.5 text-[#8a92a5] text-sm">National Stadium · Singapore</p>
         </div>
-        <EventArtBanner compact />
+        <div className="hidden sm:block">
+          <EventArtBanner compact />
+        </div>
       </div>
 
       <BookingStepper current={2} />
 
       {/* Queue card */}
-      <div className="max-w-[760px] mx-auto px-10">
+      <div className="max-w-[760px] mx-auto px-4 sm:px-10">
         <div className="bg-white text-ink rounded-md overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,.4)]">
           <div className="h-1.5 bg-brand-bright" />
-          <div className="px-10 py-9 text-center relative">
+          <div className="px-5 py-6 sm:px-10 sm:py-9 text-center relative">
             <button className="absolute top-7 right-7 w-[30px] h-[30px] rounded-full border-[1.5px] border-[#c8ccd4] text-ink-3 grid place-items-center font-bold text-[13px] hover:border-brand-bright hover:text-brand-bright transition-colors" aria-label="Help">?</button>
             <h3 className="m-0 mb-5 text-[22px] font-extrabold tracking-[.02em] uppercase">You are now in the queue</h3>
             <div
@@ -159,7 +161,7 @@ export default function QueuePage() {
       </div>
 
       {/* Info carousel */}
-      <div className="max-w-[1100px] mx-auto mt-9 px-10">
+      <div className="max-w-[1100px] mx-auto mt-9 px-4 sm:px-10">
         <div className="flex items-center gap-3.5">
           <button
             onClick={() => setTipSet((i) => Math.max(0, i - 1))}
@@ -169,7 +171,7 @@ export default function QueuePage() {
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m15 18-6-6 6-6"/></svg>
           </button>
-          <div className="grid grid-cols-3 gap-3.5 flex-1">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 flex-1">
             {TIP_SETS[tipSet].map((tip) => (
               <div key={tip.title} className="bg-[#14181f] border border-white/10 rounded-md px-5 py-5 pl-24 relative min-h-[130px]">
                 <span className="absolute left-5 top-1/2 -translate-y-1/2 w-[52px] h-[52px] rounded-[10px] bg-gradient-to-br from-[#2b3144] to-[#1a1f2c] grid place-items-center text-brand-bright">
@@ -196,7 +198,7 @@ export default function QueuePage() {
         </div>
       </div>
 
-      <div className="mt-16 bg-[#f3f4f7] text-[#1f2533] px-10 py-7 text-[13px] tracking-[.18em] font-extrabold uppercase border-t border-white/10">
+      <div className="mt-16 bg-[#f3f4f7] text-[#1f2533] px-4 sm:px-10 py-7 text-[13px] tracking-[.18em] font-extrabold uppercase border-t border-white/10">
         Seat map
       </div>
     </div>

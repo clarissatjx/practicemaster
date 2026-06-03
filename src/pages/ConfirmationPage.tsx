@@ -101,11 +101,11 @@ export default function ConfirmationPage() {
         {/* Contact Details */}
         <section className="mb-7">
           <h2 className="text-brand text-[17px] font-bold m-0 mb-3">Contact Details</h2>
-          <div className="bg-[#f1f2f5] border border-[#d8dbe1] rounded px-7 py-6">
-            <div className="grid grid-cols-[160px_1fr] gap-y-4 gap-x-3 text-[15px]">
-              <div className="text-ink-2">Full Name</div><div className="font-bold">Your Name</div>
-              <div className="text-ink-2">Email</div><div className="font-bold">your@email.com</div>
-              <div className="text-ink-2">Mobile No.</div><div className="font-bold">+65 XXXX XXXX</div>
+          <div className="bg-[#f1f2f5] border border-[#d8dbe1] rounded px-5 sm:px-7 py-6">
+            <div className="grid grid-cols-[auto_1fr] gap-y-4 gap-x-4 text-[15px]">
+              <div className="text-ink-2 shrink-0">Full Name</div><div className="font-bold">Your Name</div>
+              <div className="text-ink-2 shrink-0">Email</div><div className="font-bold">your@email.com</div>
+              <div className="text-ink-2 shrink-0">Mobile No.</div><div className="font-bold">+65 XXXX XXXX</div>
             </div>
           </div>
         </section>
@@ -176,7 +176,8 @@ export default function ConfirmationPage() {
         {/* Order Table */}
         <section className="mb-7">
           <h2 className="text-brand font-bold text-base m-0 mb-3">Order No. <span>{orderNo.current}</span></h2>
-          <table className="w-full border-collapse bg-white border border-[#d8dbe1] text-[14px]">
+          <div className="overflow-x-auto">
+          <table className="w-full border-collapse bg-white border border-[#d8dbe1] text-[14px] min-w-[640px]">
             <thead>
               <tr>
                 {['Item','Seat Info','Ticket Info','Booking Fee','Subtotal','Action'].map((h) => (
@@ -226,6 +227,7 @@ export default function ConfirmationPage() {
               </tr>
             </tfoot>
           </table>
+          </div>
         </section>
 
         {/* Event Partners */}

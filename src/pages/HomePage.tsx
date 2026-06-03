@@ -86,7 +86,7 @@ export default function HomePage() {
       <Header />
 
       {/* Hero carousel */}
-      <section className="max-w-content mx-auto mt-7 px-6" aria-label="Featured events">
+      <section className="max-w-content mx-auto mt-4 sm:mt-7 px-3 sm:px-6" aria-label="Featured events">
         <div className="relative rounded-[20px] overflow-hidden bg-surface-soft">
           <div
             className="flex transition-transform duration-[550ms] ease-[cubic-bezier(.4,0,.2,1)]"
@@ -111,11 +111,11 @@ export default function HomePage() {
                   <div className="absolute inset-0" style={{ backgroundImage: 'repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 80px), radial-gradient(circle at 70% 30%, rgba(250,204,21,.3), transparent 50%)' }} />
                 )}
                 <div
-                  className="absolute left-0 right-0 bottom-0 px-10 py-8 text-white"
+                  className="absolute left-0 right-0 bottom-0 px-5 py-5 sm:px-10 sm:py-8 text-white"
                   style={{ background: 'linear-gradient(180deg, rgba(11,18,32,0) 0%, rgba(11,18,32,.85) 100%)' }}
                 >
-                  <div className="font-mono text-[12px] tracking-[.08em] uppercase text-white/80 mb-2.5">{s.eyebrow}</div>
-                  <h2 className="m-0 mb-2 text-[36px] leading-[1.05] tracking-tight font-extrabold max-w-[780px]">{s.title}</h2>
+                  <div className="font-mono text-[11px] sm:text-[12px] tracking-[.08em] uppercase text-white/80 mb-2">{s.eyebrow}</div>
+                  <h2 className="m-0 mb-2 text-2xl sm:text-[36px] leading-[1.05] tracking-tight font-extrabold max-w-[780px]">{s.title}</h2>
                   <div className="flex items-center gap-4 flex-wrap text-[15px] text-white/90 mt-2">
                     {s.pills.map((p) => (
                       <span key={p} className="px-3 py-1.5 rounded-full bg-white/14 border border-white/22 text-[13px] backdrop-blur-sm">{p}</span>
@@ -160,9 +160,9 @@ export default function HomePage() {
       </section>
 
       {/* Categories */}
-      <section className="max-w-content mx-auto mt-14 px-6">
+      <section className="max-w-content mx-auto mt-10 sm:mt-14 px-4 sm:px-6">
         <div className="flex items-baseline justify-between mb-4">
-          <h3 className="text-[26px] tracking-tight font-bold m-0">Browse by category</h3>
+          <h3 className="text-xl sm:text-[26px] tracking-tight font-bold m-0">Browse by category</h3>
           <a href="#" className="text-brand font-semibold text-sm hover:underline">All categories →</a>
         </div>
         <div className="flex gap-2.5 flex-wrap">
@@ -180,12 +180,12 @@ export default function HomePage() {
       </section>
 
       {/* Top picks */}
-      <section className="max-w-content mx-auto mt-14 px-6">
+      <section className="max-w-content mx-auto mt-10 sm:mt-14 px-4 sm:px-6">
         <div className="flex items-baseline justify-between mb-4">
-          <h3 className="text-[26px] tracking-tight font-bold m-0">Top picks for you</h3>
+          <h3 className="text-xl sm:text-[26px] tracking-tight font-bold m-0">Top picks for you</h3>
           <a href="#" className="text-brand font-semibold text-sm hover:underline">See all events →</a>
         </div>
-        <div className="grid grid-cols-3 gap-[22px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-[22px]">
           {CARDS.map((c) => (
             <Link
               key={c.id}

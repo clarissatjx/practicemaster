@@ -10,7 +10,7 @@ export default function BookingStepper({ current }: Props) {
   const fillPct = current === 0 ? 0 : (current / (STEPS.length - 1)) * 100
 
   return (
-    <nav className="mx-auto max-w-[880px] px-10 pt-8 pb-7" aria-label="Booking progress">
+    <nav className="mx-auto max-w-[880px] px-4 sm:px-10 pt-6 sm:pt-8 pb-5 sm:pb-7" aria-label="Booking progress">
       <ol className="list-none p-0 m-0 grid grid-cols-4 relative">
         {/* Track sits inside the ol so its top is relative to the circles, not the nav padding.
             left/right 12.5% = centre of the first/last column in a 4-col equal grid. */}

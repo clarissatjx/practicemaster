@@ -55,13 +55,13 @@ export default function PaymentPage() {
           Please fill out all the details below and submit your order within <span className="tabular-nums">{fmtTimer()}</span>.
         </div>
 
-        <div className="grid grid-cols-2 gap-10 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10 items-start">
           {/* Left */}
           <div>
             <section>
               <h2 className="text-brand text-[17px] font-bold m-0 mb-3">Contact Details</h2>
               <div className="bg-[#f1f2f5] border border-[#d8dbe1] rounded px-7 py-6">
-                <div className="grid grid-cols-[150px_1fr] gap-y-4 gap-x-3 text-[15px]">
+                <div className="grid grid-cols-[auto_1fr] gap-y-4 gap-x-4 text-[15px]">
                   <div className="text-ink-2">Full Name</div><div className="font-bold">Your Name</div>
                   <div className="text-ink-2">Email</div><div className="font-bold">your@email.com</div>
                   <div className="text-ink-2">Mobile No.</div><div className="font-bold">+65 XXXX XXXX</div>
@@ -84,7 +84,7 @@ export default function PaymentPage() {
             <section>
               <h2 className="text-brand text-[17px] font-bold m-0 mb-3">Order Information</h2>
               <div className="bg-[#f1f2f5] border border-[#d8dbe1] rounded px-7 py-6">
-                <div className="grid grid-cols-[150px_1fr] gap-y-4 gap-x-3 text-[15px]">
+                <div className="grid grid-cols-[auto_1fr] gap-y-4 gap-x-4 text-[15px]">
                   <div className="text-ink-2">Order No.</div><div className="font-bold tabular-nums">{orderNo}</div>
                   <div className="text-ink-2">Total Payable</div><div className="font-bold tabular-nums">{fmt(total)}</div>
                 </div>
@@ -109,14 +109,14 @@ export default function PaymentPage() {
         {/* Discover more banner */}
         <a
           href="/"
-          className="mt-12 mx-auto max-w-[970px] flex rounded-lg overflow-hidden relative min-h-[220px] items-center justify-end px-12 py-10 no-underline block"
+          className="mt-10 sm:mt-12 mx-auto max-w-[970px] flex rounded-lg overflow-hidden relative min-h-[160px] sm:min-h-[220px] items-center justify-end px-5 py-7 sm:px-12 sm:py-10 no-underline block"
           style={{ background: 'linear-gradient(110deg, #0c3f73 0%, #123a63 42%, #0b1220 100%)' }}
         >
           <div className="absolute inset-0" style={{ background: 'radial-gradient(120% 90% at 12% 70%, rgba(78,195,224,.32), transparent 55%), radial-gradient(90% 80% at 0% 100%, rgba(30,95,217,.4), transparent 60%)' }} />
           <span className="absolute top-3 left-3.5 font-mono text-[10px] text-white/55 border border-dashed border-white/30 rounded px-1.5 py-1 uppercase tracking-[.08em]">[ promo banner art ]</span>
           <div className="relative text-right">
-            <h2 className="m-0 mb-4 text-white text-[38px] font-extrabold tracking-[-0.01em]">Discover More Events!</h2>
-            <span className="inline-flex items-center gap-2 bg-white text-ink px-5 py-3 rounded-full font-bold text-[15px] hover:bg-brand-light transition-colors">
+            <h2 className="m-0 mb-3 sm:mb-4 text-white text-2xl sm:text-[38px] font-extrabold tracking-[-0.01em]">Discover More Events!</h2>
+            <span className="inline-flex items-center gap-2 bg-white text-ink px-4 sm:px-5 py-2.5 sm:py-3 rounded-full font-bold text-[14px] sm:text-[15px] hover:bg-brand-light transition-colors">
               Browse what's on
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </span>

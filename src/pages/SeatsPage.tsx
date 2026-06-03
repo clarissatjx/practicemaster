@@ -102,7 +102,7 @@ export default function SeatsPage() {
       <UtilityBar />
       <Header />
 
-      <nav className="max-w-content mx-auto px-6 pt-4 pb-1.5 text-[13px] text-ink-3 font-mono tracking-[.02em]" aria-label="Breadcrumb">
+      <nav className="max-w-content mx-auto px-4 sm:px-6 pt-4 pb-1.5 text-[13px] text-ink-3 font-mono tracking-[.02em]" aria-label="Breadcrumb">
         <Link to="/" className="text-ink-2 hover:text-brand transition-colors">home</Link>
         {' / '}
         <Link to="/event?id=bts-arirang" className="text-ink-2 hover:text-brand transition-colors">bts world tour 'arirang' in singapore</Link>
@@ -113,7 +113,7 @@ export default function SeatsPage() {
       <CheckoutStepper current={0} />
 
       {/* Event summary */}
-      <div className="max-w-content mx-auto mt-7 px-6 grid grid-cols-[280px_1fr] gap-5 items-start">
+      <div className="max-w-content mx-auto mt-7 px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-[280px_1fr] gap-5 items-start">
         <div
           className="aspect-[16/9] rounded-lg overflow-hidden"
           style={{
@@ -123,7 +123,7 @@ export default function SeatsPage() {
           }}
         />
         <div>
-          <h1 className="m-0 mb-3.5 text-[28px] font-extrabold tracking-[-0.01em]">BTS World Tour 'Arirang' in Singapore</h1>
+          <h1 className="m-0 mb-3.5 text-xl sm:text-[28px] font-extrabold tracking-[-0.01em]">BTS World Tour 'Arirang' in Singapore</h1>
           <button className="w-full flex items-center justify-between px-4 py-3.5 border border-border rounded-md bg-white text-[15px] text-ink hover:border-brand transition-colors cursor-pointer">
             <span>{date} (Thu.) 07:00 pm  &lt;National Stadium&gt;  BTS World Tour 'ARIRANG' in Singapore</span>
             <svg className="text-ink-3 shrink-0 ml-2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m6 9 6 6 6-6"/></svg>

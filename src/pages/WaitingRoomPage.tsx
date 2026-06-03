@@ -47,22 +47,24 @@ export default function WaitingRoomPage() {
 
   return (
     <div className="bg-black text-white min-h-screen antialiased">
-      <div className="relative pt-7 px-10 grid grid-cols-2 gap-6 min-h-[220px]">
-        <Logo dark className="absolute top-7 left-10 z-10" />
-        <div className="pt-[70px] pl-2">
-          <h2 className="m-0 mb-1.5 text-[22px] font-bold tracking-[-0.01em] uppercase">BTS World Tour 'Arirang' in Singapore</h2>
+      <div className="relative pt-5 sm:pt-7 px-4 sm:px-10 sm:grid sm:grid-cols-2 sm:gap-6 sm:min-h-[220px]">
+        <Logo dark className="mb-3 sm:absolute sm:top-7 sm:left-10 sm:mb-0 sm:z-10" />
+        <div className="sm:pt-[70px] sm:pl-2">
+          <h2 className="m-0 mb-1.5 text-lg sm:text-[22px] font-bold tracking-[-0.01em] uppercase">BTS World Tour 'Arirang' in Singapore</h2>
           <p className="m-0 text-[#d7dae0] text-[15px]">{date} · 7:00 pm</p>
           <p className="mt-0.5 text-[#8a92a5] text-sm">National Stadium · Singapore</p>
         </div>
-        <EventArtBanner compact />
+        <div className="hidden sm:block">
+          <EventArtBanner compact />
+        </div>
       </div>
 
       <BookingStepper current={1} />
 
-      <div className="max-w-[880px] mx-auto px-10">
+      <div className="max-w-[880px] mx-auto px-4 sm:px-10">
         <div className="bg-white text-ink rounded-md overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,.4)]">
           <div className="h-1.5 bg-brand-bright" />
-          <div className="px-10 py-9 text-center relative">
+          <div className="px-5 py-6 sm:px-10 sm:py-9 text-center relative">
             <button className="absolute top-7 right-7 w-[30px] h-[30px] rounded-full border-[1.5px] border-[#c8ccd4] text-ink-3 grid place-items-center font-bold text-[13px] hover:border-brand-bright hover:text-brand-bright transition-colors" aria-label="Help">?</button>
 
             <div className="inline-flex items-center gap-1.5 mb-4 px-2.5 py-1 bg-brand-light rounded-full text-brand-dark font-mono text-[11px] tracking-[.08em] uppercase">
